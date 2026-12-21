@@ -327,8 +327,7 @@ internal sealed class ApsGeneratorBehaviour : MonoBehaviour, IApsGeneratorHudCon
 
     private bool IsGeneratedPrefabActive()
     {
-        return HasGeneratorPlacementOwnership() &&
-               ownedPrefab?.AnalyticsName == ApsPrefabFactory.AnalyticsName;
+        return HasGeneratorPlacementOwnership() && ownedPrefab?.Blueprint is not null;
     }
 
     private bool HasGeneratorPlacementOwnership()

@@ -12,8 +12,6 @@ namespace ApsGenerator.Mod;
 
 internal static class ApsPrefabFactory
 {
-    internal const string AnalyticsName = "ApsGenerator.Mod";
-
     internal static ApsGeneratedPrefab Create(AllConstruct construct, ApsSolution solution)
     {
         var geometry = solution.Request.Geometry;
@@ -45,7 +43,7 @@ internal static class ApsPrefabFactory
             MaxCords = new Vector3(geometry.Width, height, geometry.Depth)
         };
         blueprint.BLR = layout.Values.Select(block => block.RotationCode).ToArray();
-        var prefab = new SavedSubObject(blueprint) { AnalyticsName = AnalyticsName };
+        var prefab = new SavedSubObject(blueprint);
         float cost = layout.Values.Sum(block => definitions[block.BlockId].Cost.Material);
         return new ApsGeneratedPrefab(prefab, cost);
     }
